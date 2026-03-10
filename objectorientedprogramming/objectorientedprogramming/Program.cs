@@ -1,26 +1,55 @@
-﻿using salfetka5;
+﻿using System;
+using System.Collections.Generic;
 
-class Program
+namespace PlantHierarchy
 {
-    static void Main()
+    class Program
     {
-        Flower rose = new Flower("Роза", "Rosa", "Красный", 80, "Июнь-Август");
-        Flower tulip = new Flower("Тюльпан", "Tulipa", "Желтый", 45, "Май");
+        static void Main(string[] args)
+        {
+            List<Plant> plants = new List<Plant>();
 
-        rose.ShowInfo();
-        tulip.ShowInfo();
+            plants.Add(new Flower("Роза", 0.8, "Красный", "Июнь-Август"));
+            plants.Add(new Flower("Тюльпан", 0.4, "Желтый", "Апрель-Май"));
+            plants.Add(new Tree("Дуб", 15.5, 1.2));
+            plants.Add(new Tree("Береза", 12.0, 0.8));
+            plants.Add(new Cactus("Кактус-Цереус", 2.5, 150));
+            plants.Add(new Cactus("Опунция", 1.2, 200));
 
-        rose.Water(100);
-        tulip.Water(30);
+            Console.WriteLine("Информация\n");
 
-        string rec;
-        rose.Fertilize("Минеральное", 25, out rec);
+            foreach (var plant in plants)
+            {
+                plant.DisplayInfo(); // Вызывается метод соответствующего класса
+            }
 
-        double cut = 10;
-        tulip.CutFlower(ref cut);
+            Console.WriteLine("\nРост\n");
 
-        double deficit;
-        if (rose.CheckWaterNeed(out deficit))
-            Console.WriteLine($"\nРозе нужен полив! Дефицит: {deficit:F1}%");
+            foreach (var plant in plants)
+            {
+                plant.Grow(); // Вызывается реализация конкретного класса
+            }
+
+            Console.WriteLine("\nПолив\n");
+
+            foreach (var plant in plants)
+            {
+                // Проверяем, реализует ли растение интерфейс IWaterable
+                if (plant is IWaterable waterablePlant)
+                {
+                    Console.WriteLine($"Полив: {plant.Name}");
+
+                    // Разное количество воды для разных типов
+                    if (plant is Tree)
+                        waterablePlant.Water(10);
+                    else if (plant is Cactus)
+                        waterablePlant.Water(10);
+                    else
+                        waterablePlant.Water(5);
+
+                    Console.WriteLine();
+                }
+            }
+        }
     }
 }
