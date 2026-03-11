@@ -1,55 +1,26 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using salfetka5;
 
-namespace PlantHierarchy
+class Program
 {
-    class Program
+    static void Main()
     {
-        static void Main(string[] args)
-        {
-            List<Plant> plants = new List<Plant>();
+        Flower rose = new Flower("Роза", "Rosa", "Красный", 80, "Июнь-Август");
+        Flower tulip = new Flower("Тюльпан", "Tulipa", "Желтый", 45, "Май");
 
-            plants.Add(new Flower("Роза", 0.8, "Красный", "Июнь-Август"));
-            plants.Add(new Flower("Тюльпан", 0.4, "Желтый", "Апрель-Май"));
-            plants.Add(new Tree("Дуб", 15.5, 1.2));
-            plants.Add(new Tree("Береза", 12.0, 0.8));
-            plants.Add(new Cactus("Кактус-Цереус", 2.5, 150));
-            plants.Add(new Cactus("Опунция", 1.2, 200));
+        rose.ShowInfo();
+        tulip.ShowInfo();
 
-            Console.WriteLine("Информация\n");
+        rose.Water(100);
+        tulip.Water(30);
 
-            foreach (var plant in plants)
-            {
-                plant.DisplayInfo(); // Вызывается метод соответствующего класса
-            }
+        string rec;
+        rose.Fertilize("Минеральное", 25, out rec);
 
-            Console.WriteLine("\nРост\n");
+        double cut = 10;
+        tulip.CutFlower(ref cut);
 
-            foreach (var plant in plants)
-            {
-                plant.Grow(); // Вызывается реализация конкретного класса
-            }
-
-            Console.WriteLine("\nПолив\n");
-
-            foreach (var plant in plants)
-            {
-                // Проверяем, реализует ли растение интерфейс IWaterable
-                if (plant is IWaterable waterablePlant)
-                {
-                    Console.WriteLine($"Полив: {plant.Name}");
-
-                    // Разное количество воды для разных типов
-                    if (plant is Tree)
-                        waterablePlant.Water(10);
-                    else if (plant is Cactus)
-                        waterablePlant.Water(10);
-                    else
-                        waterablePlant.Water(5);
-
-                    Console.WriteLine();
-                }
-            }
-        }
+        double deficit;
+        if (rose.CheckWaterNeed(out deficit))
+            Console.WriteLine($"\nРозе нужен полив! Дефицит: {deficit:F1}%");
     }
 }
