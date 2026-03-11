@@ -20,26 +20,24 @@ namespace PlantHierarchy
 
             foreach (var plant in plants)
             {
-                plant.DisplayInfo(); // Вызывается метод соответствующего класса
+                plant.DisplayInfo(); 
             }
 
             Console.WriteLine("\nРост\n");
 
             foreach (var plant in plants)
             {
-                plant.Grow(); // Вызывается реализация конкретного класса
+                plant.Grow(); 
             }
 
             Console.WriteLine("\nПолив\n");
 
             foreach (var plant in plants)
             {
-                // Проверяем, реализует ли растение интерфейс IWaterable
                 if (plant is IWaterable waterablePlant)
                 {
                     Console.WriteLine($"Полив: {plant.Name}");
 
-                    // Разное количество воды для разных типов
                     if (plant is Tree)
                         waterablePlant.Water(10);
                     else if (plant is Cactus)

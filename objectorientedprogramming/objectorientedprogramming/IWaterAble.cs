@@ -6,7 +6,6 @@ using System.Threading.Tasks;
 
 namespace PlantHierarchy
 {
-    // Интерфейс для поливаемых растений
     public interface IWaterable
     {
         void Water(double amount);
