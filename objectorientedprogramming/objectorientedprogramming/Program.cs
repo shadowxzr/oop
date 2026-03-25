@@ -3,51 +3,70 @@ using System.Collections.Generic;
 
 namespace PlantHierarchy
 {
-    class Program
-    {
-        static void Main(string[] args)
-        {
-            List<Plant> plants = new List<Plant>();
+	class Program
+	{
+		static void Main(string[] args)
+		{
+			// создаем сад для цветов
+			Garden<Flower> flowerGarden = new Garden<Flower>();
 
-            plants.Add(new Flower("Роза", 0.8, "Красный", "Июнь-Август"));
-            plants.Add(new Flower("Тюльпан", 0.4, "Желтый", "Апрель-Май"));
-            plants.Add(new Tree("Дуб", 15.5, 1.2));
-            plants.Add(new Tree("Береза", 12.0, 0.8));
-            plants.Add(new Cactus("Кактус-Цереус", 2.5, 150));
-            plants.Add(new Cactus("Опунция", 1.2, 200));
+			// создаем цветы
+			Flower rose = new Flower("роза", 0.8, "красный", "июнь-фвгуст");
+			Flower tulip = new Flower("тюльпан", 0.5, "жёлтый", "май");
+			Flower orchid = new Flower("трхидея", 0.3, "белый", "круглогодично");
 
-            Console.WriteLine("Информация\n");
+			// цветы в сад
+			flowerGarden.AddPlant(rose);
+			flowerGarden.AddPlant(tulip);
+			flowerGarden.AddPlant(orchid);
 
-            foreach (var plant in plants)
-            {
-                plant.DisplayInfo(); 
-            }
+			Console.WriteLine($"\n всего растений во всех садах: {Garden<Flower>.TotalPlants}");
 
-            Console.WriteLine("\nРост\n");
+			// поливаем всё
+			flowerGarden.WaterAll(1.5);
 
-            foreach (var plant in plants)
-            {
-                plant.Grow(); 
-            }
+			// цветы по высоте
+			var smallFlowers = flowerGarden.FindByHeight(0.6);
+			Console.WriteLine(" найденные цветы: ");
+			foreach (var flower in smallFlowers)
+			{
+				Console.WriteLine($" {flower.Name} ({flower.Height}м)");
+			}
 
-            Console.WriteLine("\nПолив\n");
+			// все растения
+			flowerGarden.DisplayAllPlants();
 
-            foreach (var plant in plants)
-            {
-                if (plant is IWaterable waterablePlant)
-                {
-                    Console.WriteLine($"Полив: {plant.Name}");
+			Console.WriteLine("\n создаем сад для деревьев ");
 
-                    if (plant is Tree)
-                        waterablePlant.Water(10);
-                    else if (plant is Cactus)
-                        waterablePlant.Water(10);
-                    else
-                        waterablePlant.Water(5);
+			// сад для деревьев
+			Garden<Tree> treeGarden = new Garden<Tree>();
 
-                    Console.WriteLine();
-                }
-            }
-        }
-    }
+			// создаем деревья
+			Tree oak = new Tree(" дуб ", 15.0, 1.2);
+			Tree birch = new Tree(" берёза ", 12.0, 0.8);
+
+			// добавляем деревья
+			treeGarden.AddPlant(oak);
+			treeGarden.AddPlant(birch);
+
+			Console.WriteLine($"\n всего растений во всех садах: {Garden<Tree>.TotalPlants}");
+
+			// поливаем деревья
+			treeGarden.WaterAll(10.0);
+
+			// деревья по высоте
+			var smallTrees = treeGarden.FindByHeight(13.0);
+			Console.WriteLine(" найденные деревья: ");
+			foreach (var tree in smallTrees)
+			{
+				Console.WriteLine($" {tree.Name} ({tree.Height}м)");
+			}
+
+			Console.WriteLine($" всего цветов: {Garden<Flower>.TotalPlants}");
+			Console.WriteLine($" всего деревьев: {Garden<Tree>.TotalPlants}");
+
+			// Обратите внимание: статическое поле разное для разных типов T!
+			// Garden<Flower>.TotalPlants и Garden<Tree>.TotalPlants - это разные счетчики
+		}
+	}
 }
